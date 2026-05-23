@@ -1,16 +1,25 @@
 import React from "react";
-import img01 from "../assets/project_img01.png"
+import img01 from "../assets/project_img01.png";
+import gamingGearImg from "../assets/gamingGearImg.png"
+
 
 const projectData = [
+  {
+    title: "Gaming Gear E-Commerce Website",
+    desc: "A responsive gaming peripherals e-commerce website with product listing, search, filtering, cart, wishlist, authentication UI, and dark mode support.",
+    image: gamingGearImg,
+    tech: ["React.js", "Redux Toolkit", "Tailwind CSS", "React Router", "Cloudflare"],
+    live: "https://finale-gaming-gear-store.pages.dev/",
+    github: "https://github.com/GeetanshuPatil/finale-gaming-gear-store",
+  },
   {
     title: "Ecomm React App",
     desc: "A fully functional e-commerce application with authentication, cart management, and a complete checkout flow. Includes protected routes and persistent state.",
     tech: ["React", "Redux Toolkit", "Tailwind CSS", "React Router"],
     live: "https://ecomm-react-app-omega.vercel.app/",
     github: "https://github.com/GeetanshuPatil/Ecomm-react-app",
-    image: img01, 
+    image: img01,
   },
-  
 ];
 
 const Projects = () => {
@@ -37,13 +46,9 @@ const Projects = () => {
             />
 
             <div className="p-6">
-              <h3 className="text-xl font-semibold mb-2">
-                {project.title}
-              </h3>
+              <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
 
-              <p className="text-gray-300 mb-4">
-                {project.desc}
-              </p>
+              <p className="text-gray-300 mb-4">{project.desc}</p>
 
               {/* TECH STACK */}
               <div className="flex flex-wrap gap-2 mb-4">
