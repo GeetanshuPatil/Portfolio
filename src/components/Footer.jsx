@@ -20,7 +20,7 @@ const Footer = () => {
         </a>
 
         <a
-          href="https://linkedin.com/"
+          href="https://www.linkedin.com/in/geetanshu-patil-923637375/"
           target="_blank"
           className="hover:text-blue-400"
         >
