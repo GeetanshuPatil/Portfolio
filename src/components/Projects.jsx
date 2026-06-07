@@ -1,6 +1,6 @@
 import React from "react";
 import img01 from "../assets/project_img01.png";
-import gamingGearImg from "../assets/gamingGearImg.png"
+import gamingGearImg from "../assets/gamingGear.png"
 
 
 const projectData = [
