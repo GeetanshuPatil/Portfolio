@@ -12,71 +12,72 @@ const Contact = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-
-const handleSubmit = (e) => {
-  e.preventDefault();
-
-  emailjs
-    .send(
-      "service_mzfeljk",
-      "template_e2kwnup",
-      form,
-      "ggPVF5MuL3BAePEA9"
-    )
-    .then(() => {
-      alert("Message sent successfully!");
-    })
-    .catch(() => {
-      alert("Failed to send message");
-    });
-};
+    emailjs
+      .send("service_mzfeljk", "template_e2kwnup", form, "ggPVF5MuL3BAePEA9")
+      .then(() => {
+        alert("Message sent successfully!");
+      })
+      .catch(() => {
+        alert("Failed to send message");
+      });
+  };
 
   return (
-    <section
-      id="contact"
-      className="py-20 bg-gradient-to-b from-gray-900 to-black text-white px-4"
-    >
-      <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-        Contact Me
-      </h2>
+    <section id="contact" className="py-20 px-4 bg-gray-50 text-gray-900">
+      {/* Heading */}
+      <div className="text-center mb-12">
+        <h2 className="text-3xl sm:text-4xl font-bold">
+          Get In <span className="text-blue-600">Touch</span>
+        </h2>
 
+        <p className="mt-3 text-gray-500 text-sm sm:text-base">
+          Have a project or opportunity? Feel free to reach out.
+        </p>
+      </div>
+
+      {/* Form */}
       <form
         onSubmit={handleSubmit}
-        className="max-w-xl mx-auto bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-lg border border-white/20 flex flex-col gap-6"
+        className="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-lg border border-gray-200 flex flex-col gap-6"
       >
         {/* Name */}
         <div className="flex flex-col text-left">
-          <label className="mb-1 text-sm text-gray-300">Name</label>
+          <label className="mb-1 text-sm text-gray-700">Name</label>
+
           <input
             type="text"
             name="name"
             placeholder="Enter your name"
-            className="p-3 rounded-lg bg-white/20 text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500 transition"
+            className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
             onChange={handleChange}
           />
         </div>
 
         {/* Email */}
         <div className="flex flex-col text-left">
-          <label className="mb-1 text-sm text-gray-300">Email</label>
+          <label className="mb-1 text-sm text-gray-700">Email</label>
+
           <input
             type="email"
             name="email"
             placeholder="Enter your email"
-            className="p-3 rounded-lg bg-white/20 text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500 transition"
+            className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
             onChange={handleChange}
           />
         </div>
 
         {/* Message */}
         <div className="flex flex-col text-left">
-          <label className="mb-1 text-sm text-gray-300">Message</label>
+          <label className="mb-1 text-sm text-gray-700">Message</label>
+
           <textarea
             name="message"
             rows="4"
             placeholder="Write your message..."
-            className="p-3 rounded-lg bg-white/20 text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500 transition resize-none"
+            className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition resize-none"
             onChange={handleChange}
           />
         </div>
@@ -84,9 +85,9 @@ const handleSubmit = (e) => {
         {/* Button */}
         <button
           type="submit"
-          className="bg-blue-500 py-3 rounded-lg font-semibold hover:bg-blue-600 hover:scale-[1.02] transition duration-300"
+          className="bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 hover:scale-[1.02] transition duration-300 shadow-md shadow-blue-500/20"
         >
-          Send Message 
+          Send Message
         </button>
       </form>
     </section>
