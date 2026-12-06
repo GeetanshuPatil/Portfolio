@@ -1,93 +1,57 @@
-import React from "react";
-import heroImg from "../assets/dmitry-khotsinskiy-PA-7YM3a-Kc-unsplash.jpg";
-import myPhoto from "../assets/linkdin.png";
+import { FaGithub, FaLinkedin, FaEnvelope, FaDownload } from "react-icons/fa";
+import myPhoto from "../assets/profile.webp";
 
-const Hero = () => {
-  return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center bg-white text-gray-900 px-4 pt-20 overflow-hidden"
-    >
-      {/* Soft Background Decoration */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-blue-100 rounded-full blur-3xl opacity-40"></div>
+const socials = [
+  { href: "https://github.com/GeetanshuPatil", label: "GitHub", icon: <FaGithub /> },
+  { href: "https://www.linkedin.com/in/geetanshu-patil-923637375/", label: "LinkedIn", icon: <FaLinkedin /> },
+  { href: "mailto:geetanshupatil2004@gmail.com", label: "Email", icon: <FaEnvelope /> },
+];
 
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-blue-50 rounded-full blur-3xl opacity-50"></div>
+const Hero = () => (
+  <section id="home" className="relative min-h-screen flex items-center px-5 pt-28 pb-16 overflow-hidden">
+    <div aria-hidden className="absolute -top-32 right-0 size-[34rem] rounded-full bg-accent/15 blur-[120px]" />
+    <div aria-hidden className="absolute bottom-0 -left-24 size-96 rounded-full bg-mint/10 blur-[120px]" />
 
-      {/* Content */}
-      <div className="relative z-10 max-w-6xl w-full md:grid md:grid-cols-2 md:gap-12 md:items-center">
-        {/* Left Text Section */}
-        <div className="min-h-[calc(100svh-5.5rem)] md:min-h-0 flex flex-col justify-center gap-5 md:block text-center md:text-left">
-          {/* Badge */}
-          <p className="inline-block mx-auto md:mx-0 text-blue-600 text-xs sm:text-sm md:text-base font-medium bg-blue-50 border border-blue-200 px-4 py-2 rounded-full md:mb-5">
-            Aspiring Java Developer | React Developer
-          </p>
+    <div className="relative max-w-5xl mx-auto w-full grid md:grid-cols-[1.4fr_1fr] gap-12 items-center">
+      <div>
+        <p style={{ "--i": 0 }} className="rise inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-4 py-1.5 text-sm text-muted">
+          <span className="size-2 rounded-full bg-mint" /> Aspiring Java Developer | React Developer
+        </p>
 
-          {/* Mobile Image */}
-          <div className="flex justify-center md:hidden">
-            <div className="relative">
-              <div className="absolute inset-0 bg-blue-400 blur-2xl opacity-20 rounded-full"></div>
+        <h1 style={{ "--i": 1 }} className="rise font-display font-extrabold tracking-tight leading-[1.05] text-5xl sm:text-6xl lg:text-7xl mt-6">
+          Hi, I'm Geetanshu. I build web apps that feel fast and clear.
+        </h1>
 
-              <img
-                src={myPhoto}
-                alt="Geetanshu Patil"
-                className="relative w-32 h-32 sm:w-40 sm:h-40 object-cover rounded-full border-4 border-blue-500 shadow-xl"
-              />
-            </div>
-          </div>
+        <p style={{ "--i": 2 }} className="rise mt-6 text-lg text-muted max-w-xl leading-relaxed">
+          I work with React, JavaScript and Spring Boot, and I enjoy clean interfaces and solving real problems as a full-stack developer.
+        </p>
 
-          {/* Heading */}
-          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight md:mb-5 text-gray-900">
-            Hi, I'm <span className="text-blue-600">Geetanshu</span>
-          </h1>
-
-          {/* Main Description */}
-          <p className="text-sm sm:text-base md:text-xl text-gray-700 leading-relaxed max-w-xl mx-auto md:mx-0 md:mb-5">
-            I build fast, responsive, and user-friendly web applications using
-            React, JavaScript, and Spring Boot.
-          </p>
-
-          {/* Sub Description */}
-          <p className="text-xs sm:text-sm md:text-base text-gray-500 leading-relaxed max-w-xl mx-auto md:mx-0 md:mb-8">
-            Passionate about creating clean UI, solving real-world problems, and
-            continuously improving as a full-stack developer.
-          </p>
-
-          {/* Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 sm:gap-4">
-            {/* Primary Button */}
-            <a
-              href="#projects"
-              className="w-fit min-w-[150px] bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition text-center font-medium shadow-lg shadow-blue-500/20"
-            >
-              View Projects
-            </a>
-
-            {/* Secondary Button */}
-            <a
-              href="/Resume.pdf"
-              download
-              className="w-fit min-w-[170px] border border-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-900 hover:text-white hover:border-gray-900 transition text-center font-medium"
-            >
-              Download Resume
-            </a>
-          </div>
+        <div style={{ "--i": 3 }} className="rise mt-8 flex flex-wrap items-center gap-3">
+          <a href="#projects" className="rounded-full bg-accent text-accent-fg px-6 py-3 font-semibold hover:opacity-90 hover:-translate-y-0.5 transition">
+            View projects
+          </a>
+          <a href="/Resume.pdf" download className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-semibold hover:border-accent hover:text-accent transition">
+            <FaDownload className="text-sm" /> Download resume
+          </a>
         </div>
 
-        {/* Desktop Image */}
-        <div className="hidden md:flex justify-end">
-          <div className="relative">
-            <div className="absolute inset-0 bg-blue-400 blur-3xl opacity-20 rounded-full"></div>
-
-            <img
-              src={myPhoto}
-              alt="Geetanshu Patil"
-              className="relative w-80 h-80 object-cover rounded-full border-4 border-blue-500 shadow-2xl"
-            />
-          </div>
+        <div style={{ "--i": 4 }} className="rise mt-8 flex gap-3">
+          {socials.map((s) => (
+            <a key={s.label} href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={s.label}
+              className="size-11 grid place-items-center rounded-full border border-line text-muted text-lg hover:text-accent hover:border-accent hover:-translate-y-0.5 transition">
+              {s.icon}
+            </a>
+          ))}
         </div>
       </div>
-    </section>
-  );
-};
+
+      <div style={{ "--i": 3 }} className="rise relative mx-auto w-64 sm:w-72 md:w-full max-w-sm order-first md:order-last">
+        <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-accent/50" />
+        <img src={myPhoto} alt="Portrait of Geetanshu Patil" width="800" height="800" fetchPriority="high"
+          className="relative w-full aspect-square object-cover rounded-[2rem] border border-line shadow-2xl shadow-black/20" />
+      </div>
+    </div>
+  </section>
+);
 
 export default Hero;

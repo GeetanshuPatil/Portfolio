@@ -1,1 +1,32 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f5f6fb; --surface: #ffffff; --fg: #0c1222; --muted: #55607a;
+  --line: #dde1ee; --accent: #3d5afe; --accent-fg: #ffffff; --mint: #0f9d8a;
+}
+.dark {
+  --bg: #0c1222; --surface: #131b31; --fg: #e9edf8; --muted: #9aa6c2;
+  --line: #222c47; --accent: #7c9cff; --accent-fg: #0c1222; --mint: #5eead4;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-fg: var(--fg);
+  --color-muted: var(--muted); --color-line: var(--line); --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg); --color-mint: var(--mint);
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 5rem; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* One orchestrated moment: hero entrance */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.rise { opacity: 0; animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * 90ms); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; opacity: 1; }
+  * { transition-duration: .01ms !important; }
+}
