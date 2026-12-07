@@ -1,5 +1,5 @@
 import { FaGithub, FaLinkedin, FaEnvelope, FaDownload } from "react-icons/fa";
-import myPhoto from "../assets/profile.webp";
+import myPhoto from "../assets/me.jpeg";
 
 const socials = [
   { href: "https://github.com/GeetanshuPatil", label: "GitHub", icon: <FaGithub /> },
